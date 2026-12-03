@@ -43,7 +43,7 @@ jobs:
         run: cargo fmt --all -- --check
 
   test_cpu:
-    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-cpu-${{ strategy.job-index }}/env=production/cpu=16/ram=32/family=c6a+c7a/image=ubuntu24-full-x64/volume=64gb:gp3
+    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-cpu-${{ strategy.job-index }}/env=production/cpu=8/ram=16/family=c6a+c7a/image=ubuntu24-full-x64/volume=64gb:gp3
     name: Test with CPU
     strategy:
       fail-fast: false
@@ -64,7 +64,7 @@ jobs:
         run: test -f aggregation.csv && cat aggregation.csv || true
 
   test_gpu:
-    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-gpu-${{ strategy.job-index }}/env=production/family=g6e.xlarge+g6.xlarge+g5.xlarge+g4dn.xlarge/image=ubuntu24-gpu-x64/spot=false/volume=64gb:gp3
+    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-gpu-${{ strategy.job-index }}/env=production/family=g6e.xlarge+g6.xlarge+g5.xlarge+g4dn.xlarge/image=ubuntu24-gpu-x64/spot=cop/volume=64gb:gp3
     name: Test
     env:
       # These are needed for SupraSeal only, but it shouldn't do any harm for
@@ -74,8 +74,6 @@ jobs:
       NVCC_PREPEND_FLAGS: "-ccbin /usr/bin/g++-12"
     strategy:
       fail-fast: false
-      # Limit this matrix to 8 on-demand GPU vCPUs.
-      max-parallel: 2
       matrix:
         include:
           - name: "Test OpenCL only"
