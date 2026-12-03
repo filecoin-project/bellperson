@@ -64,7 +64,7 @@ jobs:
         run: test -f aggregation.csv && cat aggregation.csv || true
 
   test_gpu:
-    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-gpu-${{ strategy.job-index }}/env=production/family=g6e.xlarge+g6.xlarge+g5.xlarge+g4dn.xlarge/image=ubuntu24-gpu-x64/spot=cop/volume=64gb:gp3
+    runs-on: runs-on=${{ github.run_id }}-${{ github.run_attempt }}-test-gpu-${{ strategy.job-index }}/env=production/family=g6e.xlarge+g6.xlarge+g5.xlarge+g4dn.xlarge/image=ubuntu24-gpu-x64/volume=64gb:gp3
     name: Test
     env:
       # These are needed for SupraSeal only, but it shouldn't do any harm for
