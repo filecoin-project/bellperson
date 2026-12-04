@@ -57,7 +57,7 @@ jobs:
           sudo apt-get install --no-install-recommends --yes libhwloc-dev ocl-icd-opencl-dev
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
         with:
-          toolchain: 1.93.1
+          toolchain: 1.99.1
       - name: Test
         run: cargo test ${{ matrix.cargo-args }}
       - name: Show results (only for ignored tests)
@@ -106,7 +106,7 @@ jobs:
           sudo apt-get install --no-install-recommends --yes gcc-12 g++-12 libhwloc-dev ocl-icd-opencl-dev
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
         with:
-          toolchain: 1.93.1
+          toolchain: 1.99.1
       - name: Test ${{ matrix.framework }} with ${{ matrix.cargo-args }}
         env:
           EC_GPU_FRAMEWORK: ${{ matrix.framework }}
